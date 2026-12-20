@@ -1,0 +1,10 @@
+.env
+.venv/
+tests/
+__pycache__/
+*.egg-info/
+.git/
+.gitignore
+*.mcpb
+.env.example
+pyproject.toml

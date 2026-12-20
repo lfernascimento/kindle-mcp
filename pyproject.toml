@@ -1,0 +1,19 @@
+[project]
+name = "kindle-mcp"
+version = "1.0.0"
+description = "MCP server for the Kindle: highlights, vocabulary, books on the device and Send to Kindle"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["mcp>=2.3,<3", "markdown>=3.5", "trafilatura>=2.0"]
+
+[project.scripts]
+kindle-mcp = "kindle_mcp.server:main"
+kindle-digest = "kindle_mcp.server:weekly_digest"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["kindle_mcp"]

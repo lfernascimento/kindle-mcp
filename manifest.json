@@ -1,0 +1,140 @@
+{
+  "manifest_version": "0.3",
+  "name": "kindle-mcp",
+  "display_name": "Kindle",
+  "version": "1.0.0",
+  "description": "Your Kindle's highlights, vocabulary and books, and sending books, notes and articles through Send to Kindle.",
+  "long_description": "Reads My Clippings.txt and vocab.db from a Kindle plugged in over USB (including newer MTP-only models) or from the last saved copy, exports highlights to Markdown, builds a spaced-repetition highlights digest, and sends books, documents and web articles to the Kindle through the Send to Kindle email using your Gmail. Titles of downloaded books are cleaned up before sending.",
+  "author": {
+    "name": "Fernando Nascimento",
+    "url": "https://github.com/lfernascimento"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lfernascimento/kindle-mcp"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "python",
+    "entry_point": "kindle_mcp/server.py",
+    "mcp_config": {
+      "command": "python",
+      "args": [
+        "-m",
+        "kindle_mcp"
+      ],
+      "env": {
+        "PYTHONPATH": "${__dirname}/lib;${__dirname}",
+        "PYTHONIOENCODING": "utf-8",
+        "GMAIL_USER": "${user_config.gmail_user}",
+        "GMAIL_APP_PASSWORD": "${user_config.gmail_app_password}",
+        "KINDLE_EMAIL": "${user_config.kindle_email}",
+        "KINDLE_CLIPPINGS": "${user_config.kindle_clippings}",
+        "KINDLE_BOOKS_FOLDER": "${user_config.books_folder}"
+      }
+    }
+  },
+  "user_config": {
+    "gmail_user": {
+      "type": "string",
+      "title": "Gmail address",
+      "description": "The Gmail account that emails files to your Kindle. It must be in your Amazon approved senders list.",
+      "required": false
+    },
+    "gmail_app_password": {
+      "type": "string",
+      "title": "Google app password",
+      "description": "The 16-letter password from myaccount.google.com/apppasswords. Not your normal password.",
+      "sensitive": true,
+      "required": false
+    },
+    "kindle_email": {
+      "type": "string",
+      "title": "Kindle email",
+      "description": "Your @kindle.com address (Amazon > Content & Devices > Preferences > Personal Document Settings).",
+      "required": false
+    },
+    "books_folder": {
+      "type": "directory",
+      "title": "Books folder",
+      "description": "A folder with books to send. send_new_books only sends the ones not sent yet.",
+      "required": false
+    },
+    "kindle_clippings": {
+      "type": "file",
+      "title": "My Clippings.txt (optional)",
+      "description": "Only if the Kindle isn't found over USB: point to a copy of the file.",
+      "required": false
+    }
+  },
+  "tools": [
+    {
+      "name": "kindle_status",
+      "description": "Where highlights come from and whether sending is set up"
+    },
+    {
+      "name": "list_books_with_highlights",
+      "description": "Books with highlights and their counts"
+    },
+    {
+      "name": "book_highlights",
+      "description": "All highlights and notes of a book"
+    },
+    {
+      "name": "search_highlights",
+      "description": "Search words across highlights and notes"
+    },
+    {
+      "name": "recent_highlights",
+      "description": "The latest highlights"
+    },
+    {
+      "name": "books_on_kindle",
+      "description": "What is stored on the device"
+    },
+    {
+      "name": "looked_up_words",
+      "description": "Words from Vocabulary Builder"
+    },
+    {
+      "name": "save_anki_cards",
+      "description": "Write flashcards for Anki"
+    },
+    {
+      "name": "pick_highlights_to_review",
+      "description": "Pick passages to reread (spaced repetition)"
+    },
+    {
+      "name": "send_highlights_digest",
+      "description": "Send the highlights digest to the Kindle"
+    },
+    {
+      "name": "send_articles_to_kindle",
+      "description": "Send web articles to the Kindle"
+    },
+    {
+      "name": "export_highlights_markdown",
+      "description": "Export highlights to Markdown, one file per book"
+    },
+    {
+      "name": "send_text_to_kindle",
+      "description": "Turn Markdown into an EPUB and send it"
+    },
+    {
+      "name": "send_file_to_kindle",
+      "description": "Send a file from the computer, with a clean title"
+    },
+    {
+      "name": "send_new_books",
+      "description": "Send the new books from the books folder"
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  }
+}
